@@ -1,0 +1,17 @@
+{
+    "name": "nature-blog-root",
+    "version": "1.0.0",
+    "description": "Full-stack Nature Photography Blog Project",
+    "scripts": {
+        "install:all": "npm install && cd client && npm install && cd ../server && npm install",
+        "dev:client": "cd client && npm run dev",
+        "dev:server": "cd server && npm run dev",
+        "dev": "npx concurrently \"npm run dev:server\" \"npm run dev:client\"",
+        "build:client": "cd client && npm run build",
+        "start": "cd server && npm start",
+        "postinstall": "echo 'Root installed. For full setup run: npm run install:all'"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
+}

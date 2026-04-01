@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Auth Pages Styles — Login & Register Shared Styles
+   ==========================================================================
+   Login ve Register sayfaları aynı tasarım dilini paylaşır.
+   Bu shared CSS dosyası, her iki sayfa için ortak stilleri tanımlar.
+   
+   Bu yaklaşım DRY prensibine uygundur — tekrar eden stiller
+   tek bir dosyada tanımlanır ve her iki component tarafından
+   import edilir.
+   ========================================================================== */
+
+.auth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - var(--navbar-height));
+    padding: var(--space-8) var(--space-4);
+}
+
+.auth__container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth__card {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-10);
+    box-shadow: var(--shadow-xl);
+}
+
+/* ─── Header ─── */
+.auth__header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+}
+
+.auth__icon {
+    display: inline-block;
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-4);
+    filter: drop-shadow(0 0 12px rgba(var(--color-primary-rgb), 0.5));
+}
+
+.auth__title {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-2);
+}
+
+.auth__subtitle {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+/* ─── Form ─── */
+.auth__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.auth__forgot {
+    text-align: right;
+    margin-top: calc(var(--space-2) * -1);
+}
+
+.auth__forgot-link {
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.auth__forgot-link:hover {
+    color: var(--color-accent-light);
+    text-decoration: underline;
+}
+
+/* ─── Divider ─── */
+.auth__divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+}
+
+.auth__divider::before,
+.auth__divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+}
+
+/* ─── Footer ─── */
+.auth__footer {
+    text-align: center;
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+}
+
+.auth__footer p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.auth__footer-link {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth__footer-link:hover {
+    text-decoration: underline;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+    .auth__card {
+        padding: var(--space-6);
+        border-radius: var(--radius-lg);
+    }
+}

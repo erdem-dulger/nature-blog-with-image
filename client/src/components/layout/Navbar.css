@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Navbar Styles — Glassmorphism & Responsive Navigation
+   ==========================================================================
+   Navbar'ın tüm görsel stilleri burada tanımlanır. BEM (Block Element Modifier)
+   naming convention'ı kullanılarak CSS sınıfları organize edilir:
+   - Block: navbar (ana container)
+   - Element: navbar__logo, navbar__link, vb.
+   - Modifier: navbar--scrolled, navbar__link--active, vb.
+   
+   BEM'in avantajı: specificity savaşlarını önler, self-documenting CSS sağlar
+   ve component bazlı stil izolasyonu oluşturur.
+   
+   GLASSMORPHISM:
+   backdrop-filter + rgba arka plan + border ile cam efekti.
+   Safari için -webkit-backdrop-filter prefix'i gereklidir.
+   ========================================================================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-fixed);
+    padding: var(--space-4) 0;
+    transition: all var(--transition-base);
+
+    /* 
+   * Glassmorphism efekti — arka planı bulanıklaştırarak
+   * yarı saydam bir cam görünümü oluşturur.
+   * Bu modern UI trend'i, depth ve layering hissi verir.
+   */
+    background: rgba(10, 15, 10, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* Scroll sonrası navbar'ın daha opak ve kompakt hale gelmesi */
+.navbar--scrolled {
+    background: rgba(10, 15, 10, 0.95);
+    padding: var(--space-3) 0;
+    box-shadow: var(--shadow-lg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ─── Logo ─────────────────────────────────────────────────────────────── */
+.navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: transform var(--transition-fast);
+}
+
+.navbar__logo:hover {
+    transform: scale(1.02);
+    color: var(--color-text-primary);
+}
+
+.navbar__logo-icon {
+    font-size: var(--text-2xl);
+    filter: drop-shadow(0 0 8px rgba(var(--color-primary-rgb), 0.5));
+}
+
+.navbar__logo-text {
+    background: linear-gradient(135deg, var(--color-text-primary), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ─── Navigation Menu ──────────────────────────────────────────────────── */
+.navbar__menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.navbar__link {
+    position: relative;
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    letter-spacing: 0.02em;
+}
+
+.navbar__link:hover {
+    color: var(--color-text-primary);
+    background: var(--color-bg-hover);
+}
+
+/* 
+ * Aktif link göstergesi — alt çizgi animasyonu.
+ * ::after pseudo-element ile bottom border oluşturulur.
+ * scaleX transform'u ile soldan sağa açılma animasyonu sağlanır.
+ */
+.navbar__link--active {
+    color: var(--color-accent);
+}
+
+.navbar__link--active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: var(--space-4);
+    right: var(--space-4);
+    height: 2px;
+    background: var(--color-accent);
+    border-radius: var(--radius-full);
+    animation: scaleIn 0.3s ease forwards;
+}
+
+/* ─── Auth Buttons ─────────────────────────────────────────────────────── */
+.navbar__auth {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-left: var(--space-4);
+}
+
+.navbar__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2) var(--space-5);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.navbar__btn--outline {
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    background: transparent;
+}
+
+.navbar__btn--outline:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-primary-light);
+    background: rgba(var(--color-primary-rgb), 0.1);
+}
+
+.navbar__btn--primary {
+    color: var(--color-text-primary);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    border: 1px solid var(--color-primary);
+    box-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.3);
+}
+
+.navbar__btn--primary:hover {
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+    transform: translateY(-1px);
+    box-shadow: 0 0 30px rgba(var(--color-primary-rgb), 0.5);
+}
+
+/* ─── Hamburger Menu Button ────────────────────────────────────────────── */
+.navbar__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: var(--space-2);
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: calc(var(--z-fixed) + 1);
+}
+
+.navbar__hamburger-line {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-text-primary);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-base);
+    transform-origin: center;
+}
+
+/* Hamburger → X animasyonu */
+.navbar__hamburger--open .navbar__hamburger-line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.navbar__hamburger--open .navbar__hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.navbar__hamburger--open .navbar__hamburger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ─── Mobile Responsive ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .navbar__hamburger {
+        display: flex;
+    }
+
+    /*
+   * Mobil menü — tam ekran overlay olarak açılır.
+   * Glassmorphism arka plan ile derinlik hissi verilir.
+   * Transform + opacity ile smooth giriş animasyonu sağlanır.
+   */
+    .navbar__menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--space-4);
+        background: rgba(10, 15, 10, 0.98);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-20px);
+        transition: all var(--transition-slow);
+    }
+
+    .navbar__menu--open {
+        opacity: 1;
+        pointer-events: all;
+        transform: translateY(0);
+    }
+
+    .navbar__link {
+        font-size: var(--text-xl);
+        padding: var(--space-3) var(--space-6);
+    }
+
+    .navbar__auth {
+        flex-direction: column;
+        margin-left: 0;
+        margin-top: var(--space-6);
+        width: 80%;
+        max-width: 300px;
+    }
+
+    .navbar__btn {
+        width: 100%;
+        padding: var(--space-3) var(--space-6);
+        justify-content: center;
+    }
+}

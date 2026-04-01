@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Layout Styles — Sticky Footer & Content Structure
+   ========================================================================== */
+
+.layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/*
+ * padding-top: navbar yüksekliği kadar boşluk bırakır.
+ * Navbar fixed pozisyonlu olduğu için, bu padding olmadan
+ * içerik navbar'ın altına girer.
+ * 
+ * flex: 1 ile main alanı mevcut tüm boş alanı doldurur,
+ * böylece kısa içerikli sayfalarda bile footer altta kalır.
+ */
+.layout__main {
+    flex: 1;
+    padding-top: var(--navbar-height);
+}

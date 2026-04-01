@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Input Styles — Form Field Design with Focus & Error States
+   ========================================================================== */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.input-group__label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.02em;
+}
+
+.input-group__field {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    color: var(--color-text-primary);
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.input-group__field::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* Focus state — doğa temasına uygun yeşil glow efekti */
+.input-group__field:focus {
+    border-color: var(--color-primary-light);
+    box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.2);
+}
+
+/* Textarea variant */
+.input-group__field--textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Error state */
+.input-group--error .input-group__field {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px rgba(229, 115, 115, 0.15);
+}
+
+.input-group__error {
+    font-size: var(--text-xs);
+    color: var(--color-error);
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.input-group__error::before {
+    content: '⚠';
+    font-size: var(--text-sm);
+}

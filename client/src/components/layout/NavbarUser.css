@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Navbar User Styles
+   ========================================================================== */
+
+.navbar__user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar__user-name {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+@media (max-width: 968px) {
+    .navbar__user-info {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    .navbar__user-name {
+        order: -1;
+    }
+}
